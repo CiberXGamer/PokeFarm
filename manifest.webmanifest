@@ -1,10 +1,31 @@
+
 {
   "name": "PokéFarm Calculator",
   "short_name": "PokéFarm",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101914",
   "theme_color": "#183d2b",
   "description": "Calculadora gratuita para gestionar cultivos de Baya Zanama en PokéMMO.",
-  "icons": []
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
