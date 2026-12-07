@@ -2,6 +2,7 @@
 {
   "name": "PokéFarm Calculator",
   "short_name": "PokéFarm",
+  "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -29,3 +30,4 @@
     }
   ]
 }
+
