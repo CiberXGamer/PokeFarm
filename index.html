@@ -2,269 +2,146 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b2b">
-<meta name="description" content="Calculadora offline de cultivos, semillas e inversión para PokéMMO">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183d2b">
+<meta name="description" content="Calculadora gratuita para planificar y registrar cultivos de Baya Zanama en PokéMMO.">
 <link rel="manifest" href="manifest.webmanifest">
-
-<title>Granja PokéMMO</title>
+<title>PokéFarm Calculator</title>
 <style>
-:root{color-scheme:dark;--bg:#101914;--panel:#1a2820;--panel2:#22342a;--text:#f2f7f2;--muted:#b4c4b7;--green:#74d99a;--line:#385344;--red:#ff9999}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 16px 16px;background:#173b2b;border-bottom:1px solid var(--line)}header h1{margin:0 0 5px;font-size:24px}header p{margin:0;color:#d1e5d6;font-size:13px}
-main{max-width:760px;margin:auto;padding:14px;display:grid;gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
-h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
-input,select{width:100%;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0e1711;color:var(--text);font:inherit}
-.seed{padding:13px;background:var(--panel2);border-radius:12px;margin-top:10px}
-.seedhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.seedhead strong{font-size:14px}
-.small{font-size:12px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{padding:12px;background:var(--panel2);border-radius:12px}
-.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}
-.line{height:1px;background:var(--line);margin:12px 0}
-.row{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:14px}.row span:first-child{color:var(--muted)}
-.green{color:var(--green)}.red{color:var(--red)}
-.progress{height:10px;background:#0e1711;border-radius:99px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--green)}
-button{border:0;border-radius:10px;padding:12px 14px;font:600 14px system-ui;cursor:pointer}
-.primary{background:var(--green);color:#102318}.secondary{background:#30483a;color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{flex:1}
-.note{font-size:12px;line-height:1.5;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 16px 24px}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:18px}}
+:root{color-scheme:dark;--bg:#101914;--panel:#1a2921;--panel2:#22372b;--line:#3a5945;--txt:#f3f7f3;--muted:#b7c8ba;--green:#83dda0;--red:#ff9c9c;--yellow:#f2d58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 17px;background:#183d2b;border-bottom:1px solid var(--line)}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d1e4d5;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px;display:grid;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:15px 0 8px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.5}.hint{margin:8px 0 0}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 12px;background:#132219;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#2b4334;color:var(--txt);border:1px solid var(--line);padding:10px 12px}
+nav button.active{background:var(--green);color:#102318;border-color:var(--green)}
+button{border:0;border-radius:10px;padding:11px 13px;font:600 13px system-ui;cursor:pointer}
+.primary{background:var(--green);color:#102318}.secondary{background:#304b39;color:var(--txt);border:1px solid var(--line)}.danger{background:#532d2d;color:#fff}
+input,select{width:100%;min-width:0;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0e1711;color:var(--txt);font:inherit}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+.tile{background:var(--panel2);padding:12px;border-radius:12px}.tile span{display:block;color:var(--muted);font-size:12px}.tile strong{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #304538;font-size:13px}.row:last-child{border:0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
+.item{background:var(--panel2);padding:12px;border-radius:12px;margin:9px 0}.item strong{font-size:14px}.item .grid{margin-top:10px}
+.hidden{display:none!important}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#304b39;color:#d9f1df;font-size:11px}
+.notice{border-left:3px solid var(--yellow);padding:9px 11px;background:#342f20;border-radius:7px;color:#f5e8bd;font-size:12px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 25px}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.tile strong{font-size:18px}}
 </style>
 </head>
 <body>
-<header><h1>🌱 Granja PokéMMO</h1><p>Calculadora de semillas, inversión y recuperación</p></header>
+<header><h1>🌱 PokéFarm Calculator</h1><p>Planifica, registra y administra tus ciclos de Baya Zanama.</p></header>
+<nav id="tabs">
+<button class="active" data-tab="inicio">Inicio</button><button data-tab="plantar">Plantar Zanamas</button><button data-tab="semillas">Obtener semillas</button><button data-tab="economia">Economía</button><button data-tab="cuidados">Cuidados</button><button data-tab="historial">Historial</button><button data-tab="ajustes">Ajustes</button>
+</nav>
 <main>
-<section class="card">
-<h2>1. Semillas</h2>
-<p class="small">Introduce los precios unitarios del GTL y tus cantidades actuales. Los datos se guardan automáticamente en este dispositivo.</p>
-<div id="seeds"></div>
-</section>
-<section class="card">
-<h2>2. Otros gastos e ingresos</h2>
+<section id="inicio" class="page">
+<div class="card">
+<h2>Configuración de la granja</h2>
+<div class="field"><label for="plots">¿Cuántas parcelas vas a utilizar?</label><input id="plots" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 156"></div>
+<div class="actions"><button class="primary" id="savePlots">Guardar parcelas</button></div>
+<p class="hint">La cantidad se comparte entre las dos modalidades. Puedes modificarla cuando quieras; el cambio no borra tu historial.</p>
+<hr>
+<h2>¿Qué quieres hacer?</h2>
 <div class="grid">
-<div><label>Otros gastos (¥)</label><input id="otherCost" type="number" min="0" step="1" value="0"></div>
-<div><label>Gastos de cosecha (¥)</label><input id="harvestCost" type="number" min="0" step="1" value="0"></div>
-<div><label>Ingresos por venta de bayas (¥)</label><input id="berryRevenue" type="number" min="0" step="1" value="0"></div>
-<div><label>Inversión inicial adicional (¥)</label><input id="extraInvestment" type="number" min="0" step="1" value="0"></div>
+<button class="primary" data-go="plantar">🌱 Quiero plantar Zanamas</button>
+<button class="secondary" data-go="semillas">🌾 Quiero cultivar para conseguir semillas</button>
 </div>
-</section>
-<section class="card">
-<h2>3. Resultado</h2>
-<div class="stats">
-<div class="stat"><span>Inversión registrada</span><strong id="investment">¥0</strong></div>
-<div class="stat"><span>Ingreso potencial por semillas</span><strong id="seedRevenue" class="green">¥0</strong></div>
-<div class="stat"><span>Ingreso total estimado</span><strong id="totalRevenue" class="green">¥0</strong></div>
-<div class="stat"><span>Balance estimado</span><strong id="balance">¥0</strong></div>
-<div class="stat"><span>Semillas que puedes vender</span><strong id="sellCount">0</strong></div>
-<div class="stat"><span>Valor de semillas en inventario*</span><strong id="inventoryValue">¥0</strong></div>
 </div>
-<div class="line"></div>
-<div class="row"><strong>Porcentaje de inversión recuperado</strong><strong id="recovery">0%</strong></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="line"></div>
-<h3>Detalle por tipo</h3>
-<div id="details"></div>
-<p class="note">*El valor del inventario se estima usando el precio de compra introducido. No es dinero recuperado hasta que vendas. El balance compara ingresos estimados con la inversión y gastos registrados; no incluye posibles comisiones ni cambios de precio del mercado.</p>
+<div class="card"><h2>Resumen del ciclo actual</h2><div class="grid3" id="dashboard"></div><p class="hint" id="cycleLabel"></p></div>
+<div class="card"><h2>Decisiones de esta versión</h2><p class="muted">PokéFarm Calculator V1.0 es gratuita. Las funciones esenciales no estarán bloqueadas por pagos. Las funciones Premium, si se crean, se añadirán más adelante como extras opcionales.</p><span class="pill">Versión gratuita · V1.0</span></div>
 </section>
 
-<section class="card">
-<h2>4. Calendario e historial de cultivos</h2>
-<p class="small">Registra plantaciones nuevas y conserva el historial de las anteriores. Programa un aviso para el próximo riego.</p>
-<div class="grid">
- <div><label>Tipo de cultivo / baya</label><input id="plantCrop" type="text" placeholder="Ej. Zanama"></div>
- <div><label>Número de parcelas</label><input id="plantPlots" type="number" min="1" value="1"></div>
- <div><label>Fecha de plantación</label><input id="plantDate" type="date"></div>
- <div><label>Próximo riego</label><input id="waterDate" type="datetime-local"></div>
- <div><label>Repetir recordatorio</label>
-  <select id="waterRepeat"><option value="none">Solo una vez</option><option value="day">Cada día</option><option value="week">Cada semana</option></select>
- </div>
- <div><label>Nota (opcional)</label><input id="plantNote" type="text" placeholder="Ej. Parcela norte"></div>
+<section id="plantar" class="page hidden">
+<div class="card">
+<h2>Quiero plantar Zanamas</h2>
+<p class="muted">La calculadora descuenta las semillas que ya tienes. Las recetas y cantidades por parcela se configuran únicamente cuando estén verificadas en las mecánicas actuales del juego.</p>
+<div class="field"><label>Parcelas que quieres plantar</label><input id="plantPlots" type="number" min="1" step="1" inputmode="numeric"></div>
+<div id="plantNeeds"></div>
+<div class="actions"><button class="primary" id="calcPlant">Calcular materiales</button><button class="secondary" id="savePlant">Registrar plantación</button></div>
+<div id="plantResult"></div>
 </div>
-<div class="actions" style="margin-top:12px">
- <button class="primary" id="addPlanting">Guardar plantación y alarma</button>
- <button class="secondary" id="askNotifications">Activar permisos de alarmas</button>
-</div>
-<p id="notificationStatus" class="note">Las alarmas del teléfono requieren permitir notificaciones. En Android, acepta el permiso cuando aparezca.</p>
-<div class="line"></div>
-<h3>Plantaciones registradas</h3>
-<div id="plantingList"><p class="small">Todavía no has registrado plantaciones.</p></div>
 </section>
 
-<section class="card">
-<h2>5. Datos y respaldo</h2>
-<div class="actions">
-<button class="secondary" id="export">Exportar respaldo</button>
-<button class="secondary" id="import">Importar respaldo</button>
-<button class="secondary" id="reset">Reiniciar</button>
-<input id="file" type="file" accept="application/json" hidden>
+<section id="semillas" class="page hidden">
+<div class="card">
+<h2>Quiero cultivar para conseguir semillas</h2>
+<p class="muted">Registra los cultivos iniciales, bayas cosechadas y semillas realmente obtenidas. No se presupone ningún rendimiento ni receta sin verificar.</p>
+<div class="field"><label>Parcelas destinadas a esta modalidad</label><input id="seedPlots" type="number" min="1" step="1" inputmode="numeric"></div>
+<h3>Cultivos sugeridos</h3>
+<div class="notice">Esta sección es una plantilla editable. La distribución sugerida anterior aún no está validada; no se carga como recomendación definitiva ni se aplican cantidades automáticas.</div>
+<div id="cropInputs"></div>
+<div class="actions"><button class="secondary" id="addCrop">Añadir cultivo</button><button class="primary" id="saveCrops">Guardar distribución</button></div>
+<hr>
+<h3>Registro de cosecha y extracción</h3>
+<div class="grid">
+<div class="field"><label>Bayas cosechadas (total)</label><input id="berriesHarvested" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Extractores que ya tienes</label><input id="extractorsOwned" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Extractores necesarios (según tu cálculo)</label><input id="extractorsNeeded" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Precio por extractor (¥)</label><input id="extractorPrice" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Semillas obtenidas</label><input id="seedsExtracted" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Bayas reservadas</label><input id="berriesReserved" type="number" min="0" inputmode="numeric" placeholder="0"></div>
 </div>
-<p class="note">Exporta un archivo JSON para guardar una copia o trasladar tus datos a otro teléfono.</p>
+<div class="actions"><button class="primary" id="saveExtraction">Guardar registro de extracción</button></div>
+<div id="extractorSummary" class="hint"></div>
+</div>
+</section>
+
+<section id="economia" class="page hidden">
+<div class="card">
+<h2>Inventario, precios y economía</h2>
+<p class="muted">Introduce tus precios observados en el GTL. La aplicación no consulta precios en vivo.</p>
+<div id="inventory"></div>
+<h3>Extractores y gastos adicionales</h3>
+<div class="grid">
+<div class="field"><label>Extractores disponibles</label><input id="econExtractors" type="number" min="0"></div>
+<div class="field"><label>Precio unitario extractor (¥)</label><input id="econExtractorPrice" type="number" min="0"></div>
+<div class="field"><label>Otros gastos del ciclo (¥)</label><input id="otherExpenses" type="number" min="0"></div>
+<div class="field"><label>Ingresos por ventas (¥)</label><input id="salesIncome" type="number" min="0"></div>
+</div>
+<div class="actions"><button class="primary" id="saveEconomy">Guardar economía</button></div>
+<hr><h3>Balance</h3><div class="grid3" id="economySummary"></div><div id="sellPlan"></div>
+</div>
+</section>
+
+<section id="cuidados" class="page hidden">
+<div class="card">
+<h2>Riego y recordatorios</h2>
+<p class="muted">Registra cuándo regaste y cuándo quieres recibir el siguiente aviso. Los intervalos se eligen manualmente para no inventar reglas del juego.</p>
+<div class="grid">
+<div class="field"><label>Próximo recordatorio</label><input id="reminderAt" type="datetime-local"></div>
+<div class="field"><label>Nota</label><input id="reminderNote" placeholder="Ej. Revisar humedad"></div>
+</div>
+<div class="actions"><button class="primary" id="setReminder">Programar recordatorio</button><button class="secondary" id="requestNotify">Activar notificaciones</button></div>
+<div id="reminders"></div>
+<p class="hint">Los avisos del navegador dependen de los permisos y del soporte del dispositivo. Para avisos fiables en segundo plano, la futura compilación Android necesitará integrar notificaciones nativas.</p>
+</div>
+</section>
+
+<section id="historial" class="page hidden">
+<div class="card">
+<h2>Historial de ciclos y cosechas</h2>
+<div class="actions"><button class="primary" id="logHarvest">Registrar cosecha Zanama</button><button class="secondary" id="newCycle">Comenzar nuevo ciclo</button></div>
+<div id="historyList"></div>
+<p class="hint">Comenzar un nuevo ciclo conserva inventario, dinero, reservas, precios e historial. Solo inicia un nuevo registro de trabajo.</p>
+</div>
+</section>
+
+<section id="ajustes" class="page hidden">
+<div class="card">
+<h2>Configuración de mecánicas</h2>
+<div class="notice">Importante: las recetas, cantidades de semillas por parcela, rendimientos, tiempos de crecimiento, riego y reglas del Extractor de Semillas deben verificarse antes de establecer cálculos automáticos.</div>
+<h3>Receta de semillas por parcela (editable)</h3>
+<div id="recipeSettings"></div>
+<div class="actions"><button class="primary" id="saveRules">Guardar configuración</button></div>
+<hr><h3>Respaldo de datos</h3>
+<div class="actions"><button class="secondary" id="exportData">Exportar respaldo JSON</button><button class="secondary" id="importData">Importar respaldo JSON</button><button class="danger" id="clearData">Borrar datos locales</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<p class="hint">Los datos se guardan en este dispositivo. Exporta respaldos periódicamente para no perderlos al cambiar de navegador o teléfono.</p>
+</div>
 </section>
 </main>
-<footer>Calculadora independiente y no oficial. PokéMMO es una marca de sus respectivos propietarios.</footer>
-<script>
-const TYPES=[
- {id:"sweet",name:"Semillas dulces normales",qty:59,reserve:59},
- {id:"bitter",name:"Semillas amargas normales",qty:59,reserve:59},
- {id:"spicy",name:"Semillas picantes normales",qty:117,reserve:117}
-];
-const defaults={otherCost:0,harvestCost:0,berryRevenue:0,extraInvestment:0,seeds:{}};
-let state=load();
-function load(){try{return {...defaults,...JSON.parse(localStorage.getItem("pokeBerryCalc")||"{}")}}catch(e){return {...defaults}}}
-function save(){localStorage.setItem("pokeBerryCalc",JSON.stringify(state))}
-function money(v){return "¥"+Math.round(v||0).toLocaleString("es-ES")}
-function num(v){return Math.max(0,Number(v)||0)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function seedState(t){return state.seeds[t.id]||(state.seeds[t.id]={bought:t.qty,buyPrice:0,stock:0,reserve:t.reserve,sellPrice:0})}
-function renderSeeds(){
- const root=document.getElementById("seeds");
- root.innerHTML=TYPES.map(t=>{const s=seedState(t);return `<div class="seed">
- <div class="seedhead"><strong>${t.name}</strong><span class="small">Compra / venta</span></div>
- <div class="grid" style="margin-top:10px">
- <div><label>Cantidad comprada</label><input type="number" min="0" data-seed="${t.id}" data-key="bought" value="${s.bought}"></div>
- <div><label>Precio compra por semilla (¥)</label><input type="number" min="0" data-seed="${t.id}" data-key="buyPrice" value="${s.buyPrice}"></div>
- <div><label>Existencias actuales</label><input type="number" min="0" data-seed="${t.id}" data-key="stock" value="${s.stock}"></div>
- <div><label>Precio venta por semilla (¥)</label><input type="number" min="0" data-seed="${t.id}" data-key="sellPrice" value="${s.sellPrice}"></div>
- <div><label>Reserva que conservarás</label><input type="number" min="0" data-seed="${t.id}" data-key="reserve" value="${s.reserve}"></div>
- </div></div>`}).join("");
- root.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{state.seeds[el.dataset.seed][el.dataset.key]=num(el.value);save();calculate()}));
-}
-["otherCost","harvestCost","berryRevenue","extraInvestment"].forEach(id=>{
- const el=document.getElementById(id);el.value=state[id]??0;
- el.addEventListener("input",()=>{state[id]=num(el.value);save();calculate()});
-});
-function calculate(){
- let seedInvestment=0,seedRevenue=0,inventory=0,sellCount=0,detail="";
- for(const t of TYPES){
-  const s=seedState(t),sellable=Math.max(0,num(s.stock)-num(s.reserve));
-  const cost=num(s.bought)*num(s.buyPrice),revenue=sellable*num(s.sellPrice);
-  seedInvestment+=cost;seedRevenue+=revenue;inventory+=num(s.stock)*num(s.buyPrice);sellCount+=sellable;
-  detail+=`<div class="row"><span>${t.name}: vender ${sellable.toLocaleString("es-ES")}, guardar ${Math.min(num(s.stock),num(s.reserve)).toLocaleString("es-ES")}</span><strong class="green">${money(revenue)}</strong></div>`;
-  if(num(s.stock)<num(s.reserve))detail+=`<div class="small">Faltan ${(num(s.reserve)-num(s.stock)).toLocaleString("es-ES")} para completar la reserva.</div>`;
- }
- const investment=seedInvestment+num(state.otherCost)+num(state.harvestCost)+num(state.extraInvestment);
- const totalRevenue=seedRevenue+num(state.berryRevenue),balance=totalRevenue-investment;
- const recovery=investment>0?totalRevenue/investment*100:0;
- document.getElementById("investment").textContent=money(investment);
- document.getElementById("seedRevenue").textContent=money(seedRevenue);
- document.getElementById("totalRevenue").textContent=money(totalRevenue);
- const b=document.getElementById("balance");b.textContent=(balance<0?"−":"")+money(Math.abs(balance));b.className=balance>=0?"green":"red";
- document.getElementById("sellCount").textContent=sellCount.toLocaleString("es-ES");
- document.getElementById("inventoryValue").textContent=money(inventory);
- document.getElementById("recovery").textContent=recovery.toFixed(1)+"%";
- document.getElementById("bar").style.width=Math.min(100,recovery)+"%";
- document.getElementById("details").innerHTML=detail;
-}
-document.getElementById("export").onclick=()=>{
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-granja-pokemmo.json";a.click();URL.revokeObjectURL(a.href);
-};
-document.getElementById("import").onclick=()=>document.getElementById("file").click();
-document.getElementById("file").onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const data=JSON.parse(await f.text());state={...defaults,...data};save();location.reload()}catch(err){alert("No se pudo leer el respaldo JSON.")}
-};
-document.getElementById("reset").onclick=()=>{
- if(confirm("¿Seguro que quieres borrar todos los datos guardados?")){
-  localStorage.removeItem("pokeBerryCalc");state=load();renderSeeds();
-  ["otherCost","harvestCost","berryRevenue","extraInvestment"].forEach(id=>document.getElementById(id).value=0);
-  calculate();
- }
-};
-
-// Diario de cultivos y recordatorios nativos de Android.
-state.plantings = Array.isArray(state.plantings) ? state.plantings : [];
-const plantingList = document.getElementById("plantingList");
-const statusEl = document.getElementById("notificationStatus");
-const nativeNotifications = () => window.Capacitor?.Plugins?.LocalNotifications || null;
-function dateLabel(value){
- if(!value)return "Sin fecha";
- const d=new Date(value);
- return Number.isNaN(d.getTime())?value:d.toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"});
-}
-async function requestNotificationPermission(){
- const plugin=nativeNotifications();
- if(!plugin){statusEl.textContent="Las alarmas nativas estarán disponibles en la versión APK. En esta vista previa web no se pueden programar alarmas del sistema.";return false;}
- try{
-  const p=await plugin.requestPermissions();
-  const ok=p.display==="granted";
-  statusEl.textContent=ok?"Permiso de notificaciones concedido. Ya puedes programar avisos.":"Permiso no concedido. Actívalo en los ajustes de Android.";
-  return ok;
- }catch(e){statusEl.textContent="No se pudo solicitar el permiso de notificaciones.";return false;}
-}
-async function cancelAlarm(id){
- const plugin=nativeNotifications();if(!plugin)return;
- try{await plugin.cancel({notifications:[{id:Number(id)}]})}catch(e){}
-}
-async function scheduleAlarm(p){
- const plugin=nativeNotifications();
- if(!plugin){statusEl.textContent="Plantación guardada. Para activar alarmas, compila e instala la versión APK en Android.";return;}
- if(!p.waterAt){return;}
- try{
-  const perm=await plugin.checkPermissions();
-  if(perm.display!=="granted"){
-   const requested=await requestNotificationPermission();
-   if(!requested)return;
-  }
-  const at=new Date(p.waterAt);
-  if(Number.isNaN(at.getTime()) || at.getTime()<=Date.now()){
-   statusEl.textContent="Plantación guardada, pero la fecha del próximo riego debe estar en el futuro para programar la alarma.";
-   return;
-  }
-  const schedule={at};
-  if(p.repeat==="day"){schedule.every="day";schedule.repeats=true;}
-  if(p.repeat==="week"){schedule.every="week";schedule.repeats=true;}
-  await plugin.schedule({notifications:[{
-   id:Number(p.id),title:"🌱 Hora de regar tus bayas",
-   body:`${p.crop} · ${p.plots} parcela(s)${p.note?" · "+p.note:""}`,
-   schedule, sound:"default"
-  }]});
-  statusEl.textContent=p.repeat==="none"?"Alarma programada en tu teléfono.":"Alarma repetitiva programada en tu teléfono.";
- }catch(e){statusEl.textContent="No se pudo programar la alarma. Revisa los permisos de notificaciones de Android.";}
-}
-function renderPlantings(){
- if(!state.plantings.length){plantingList.innerHTML='<p class="small">Todavía no has registrado plantaciones.</p>';return;}
- const sorted=[...state.plantings].sort((a,b)=>new Date(b.plantedAt)-new Date(a.plantedAt));
- plantingList.innerHTML=sorted.map(p=>{
-  const past=new Date(p.plantedAt+"T23:59:59")<new Date();
-  return `<div class="seed">
-   <div class="seedhead"><strong>${esc(p.crop)}</strong><span class="small">${past?"Plantación registrada":"Plantación futura"}</span></div>
-   <div class="row"><span>Parcelas</span><strong>${p.plots}</strong></div>
-   <div class="row"><span>Plantada</span><strong>${dateLabel(p.plantedAt)}</strong></div>
-   <div class="row"><span>Próximo riego</span><strong>${dateLabel(p.waterAt)}</strong></div>
-   <div class="row"><span>Repetición</span><strong>${p.repeat==="day"?"Diaria":p.repeat==="week"?"Semanal":"Una vez"}</strong></div>
-   ${p.note?`<p class="small">${esc(p.note)}</p>`:""}
-   <div class="actions"><button class="secondary" data-done="${p.id}">Marcar finalizada</button><button class="secondary" data-delete="${p.id}">Eliminar</button></div>
-  </div>`;
- }).join("");
- plantingList.querySelectorAll("[data-done]").forEach(btn=>btn.onclick=async()=>{
-  const id=btn.dataset.done;const p=state.plantings.find(x=>String(x.id)===String(id));
-  if(p){await cancelAlarm(p.id);p.completed=true;p.repeat="none";p.waterAt="";save();renderPlantings();}
- });
- plantingList.querySelectorAll("[data-delete]").forEach(btn=>btn.onclick=async()=>{
-  const id=btn.dataset.delete;await cancelAlarm(id);state.plantings=state.plantings.filter(x=>String(x.id)!==String(id));save();renderPlantings();
- });
-}
-document.getElementById("askNotifications").onclick=requestNotificationPermission;
-document.getElementById("addPlanting").onclick=async()=>{
- const crop=document.getElementById("plantCrop").value.trim();
- const plots=num(document.getElementById("plantPlots").value);
- const plantedAt=document.getElementById("plantDate").value;
- const waterAt=document.getElementById("waterDate").value;
- if(!crop||!plots||!plantedAt){alert("Indica el cultivo, el número de parcelas y la fecha de plantación.");return;}
- const id=Date.now()%2147483000;
- const p={id,crop,plots,plantedAt,waterAt,repeat:document.getElementById("waterRepeat").value,note:document.getElementById("plantNote").value.trim(),completed:false};
- state.plantings.push(p);save();renderPlantings();await scheduleAlarm(p);
- document.getElementById("plantCrop").value="";document.getElementById("plantPlots").value="1";document.getElementById("plantNote").value="";
-};
-
-renderSeeds();calculate();renderPlantings();
-</script>
-<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+<footer>PokéFarm Calculator V1.0 · Aplicación independiente y no oficial. PokéMMO y sus marcas pertenecen a sus respectivos propietarios.</footer>
+<script src="app.js"></script>
 </body></html>
