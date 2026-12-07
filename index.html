@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183d2b">
+<meta name="description" content="Calculadora gratuita para planificar y registrar cultivos de Baya Zanama en PokéMMO.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PokéFarm</title>
+<style>
+:root{color-scheme:dark;--bg:#101914;--panel:#1a2921;--panel2:#22372b;--line:#3a5945;--txt:#f3f7f3;--muted:#b7c8ba;--green:#83dda0;--red:#ff9c9c;--yellow:#f2d58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 17px;background:#183d2b;border-bottom:1px solid var(--line)}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d1e4d5;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px;display:grid;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:15px 0 8px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.5}.hint{margin:8px 0 0}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 12px;background:#132219;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#2b4334;color:var(--txt);border:1px solid var(--line);padding:10px 12px}
+nav button.active{background:var(--green);color:#102318;border-color:var(--green)}
+button{border:0;border-radius:10px;padding:11px 13px;font:600 13px system-ui;cursor:pointer}
+.primary{background:var(--green);color:#102318}.secondary{background:#304b39;color:var(--txt);border:1px solid var(--line)}.danger{background:#532d2d;color:#fff}
+input,select{width:100%;min-width:0;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0e1711;color:var(--txt);font:inherit}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+.tile{background:var(--panel2);padding:12px;border-radius:12px}.tile span{display:block;color:var(--muted);font-size:12px}.tile strong{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #304538;font-size:13px}.row:last-child{border:0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
+.item{background:var(--panel2);padding:12px;border-radius:12px;margin:9px 0}.item strong{font-size:14px}.item .grid{margin-top:10px}
+.hidden{display:none!important}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#304b39;color:#d9f1df;font-size:11px}
+.notice{border-left:3px solid var(--yellow);padding:9px 11px;background:#342f20;border-radius:7px;color:#f5e8bd;font-size:12px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 25px}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.tile strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header><h1>🌱 PokéFarm</h1><p>Planifica, registra y administra tus ciclos de Baya Zanama.</p></header>
+<nav id="tabs">
+<button class="active" data-tab="inicio">Inicio</button><button data-tab="plantar">Plantar Zanamas</button><button data-tab="semillas">Obtener semillas</button><button data-tab="economia">Economía</button><button data-tab="cuidados">Cuidados</button><button data-tab="historial">Historial</button><button data-tab="ajustes">Ajustes</button>
+</nav>
+<main>
+<section id="inicio" class="page">
+<div class="card">
+<h2>Configuración de la granja</h2>
+<div class="field"><label for="plots">¿Cuántas parcelas vas a utilizar?</label><input id="plots" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 156"></div>
+<div class="actions"><button class="primary" id="savePlots">Guardar parcelas</button></div>
+<p class="hint">La cantidad se comparte entre las dos modalidades. Puedes modificarla cuando quieras; el cambio no borra tu historial.</p>
+<hr>
+<h2>¿Qué quieres hacer?</h2>
+<div class="grid">
+<button class="primary" data-go="plantar">🌱 Quiero plantar Zanamas</button>
+<button class="secondary" data-go="semillas">🌾 Quiero cultivar para conseguir semillas</button>
+</div>
+</div>
+<div class="card"><h2>Resumen del ciclo actual</h2><div class="grid3" id="dashboard"></div><p class="hint" id="cycleLabel"></p></div>
+<div class="card"><h2>Decisiones de esta versión</h2><p class="muted">PokéFarm V1.0 es gratuita. Las funciones esenciales no estarán bloqueadas por pagos. Las funciones Premium, si se crean, se añadirán más adelante como extras opcionales.</p><span class="pill">Versión gratuita · V1.0</span></div>
+</section>
+
+<section id="plantar" class="page hidden">
+<div class="card">
+<h2>Quiero plantar Zanamas</h2>
+<p class="muted">Introduce el número de parcelas y PokéFarm calculará automáticamente las semillas necesarias, las existencias y lo que te falta por conseguir.</p>
+<div class="field"><label>Parcelas que quieres plantar</label><input id="plantPlots" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+<div id="plantNeeds"></div>
+<div class="actions"><button class="primary" id="calcPlant">Calcular materiales</button><button class="secondary" id="savePlant">Registrar plantación</button></div>
+<div id="plantResult"></div>
+</div>
+</section>
+
+<section id="semillas" class="page hidden">
+<div class="card">
+<h2>Quiero cultivar para conseguir semillas</h2>
+<p class="muted">Registra los cultivos iniciales, bayas cosechadas y semillas realmente obtenidas. No se presupone ningún rendimiento ni receta sin verificar.</p>
+<div class="field"><label>Parcelas destinadas a esta modalidad</label><input id="seedPlots" type="number" min="1" step="1" inputmode="numeric"></div>
+<h3>Cultivos sugeridos</h3>
+<div class="notice">Esta sección es una plantilla editable. La distribución sugerida anterior aún no está validada; no se carga como recomendación definitiva ni se aplican cantidades automáticas.</div>
+<div id="cropInputs"></div>
+<div class="actions"><button class="secondary" id="addCrop">Añadir cultivo</button><button class="primary" id="saveCrops">Guardar distribución</button></div>
+<hr>
+<h3>Registro de cosecha y extracción</h3>
+<div class="grid">
+<div class="field"><label>Bayas cosechadas (total)</label><input id="berriesHarvested" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Extractores que ya tienes</label><input id="extractorsOwned" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Extractores necesarios (según tu cálculo)</label><input id="extractorsNeeded" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Precio por extractor (¥)</label><input id="extractorPrice" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Semillas obtenidas</label><input id="seedsExtracted" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div class="field"><label>Bayas reservadas</label><input id="berriesReserved" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+</div>
+<div class="actions"><button class="primary" id="saveExtraction">Guardar registro de extracción</button></div>
+<div id="extractorSummary" class="hint"></div>
+</div>
+</section>
+
+<section id="economia" class="page hidden">
+<div class="card">
+<h2>Inventario, precios y economía</h2>
+<p class="muted">Introduce tus precios observados en el GTL. La aplicación no consulta precios en vivo.</p>
+<div id="inventory"></div>
+<h3>Extractores y gastos adicionales</h3>
+<div class="grid">
+<div class="field"><label>Extractores disponibles</label><input id="econExtractors" type="number" min="0"></div>
+<div class="field"><label>Precio unitario extractor (¥)</label><input id="econExtractorPrice" type="number" min="0"></div>
+<div class="field"><label>Otros gastos del ciclo (¥)</label><input id="otherExpenses" type="number" min="0"></div>
+<div class="field"><label>Ingresos por ventas (¥)</label><input id="salesIncome" type="number" min="0"></div>
+</div>
+<div class="actions"><button class="primary" id="saveEconomy">Guardar economía</button></div>
+<hr><h3>Balance</h3><div class="grid3" id="economySummary"></div><div id="sellPlan"></div>
+</div>
+</section>
+
+<section id="cuidados" class="page hidden">
+<div class="card">
+<h2>Riego y recordatorios</h2>
+<p class="muted">Registra cuándo regaste y cuándo quieres recibir el siguiente aviso. Los intervalos se eligen manualmente para no inventar reglas del juego.</p>
+<div class="grid">
+<div class="field"><label>Próximo recordatorio</label><input id="reminderAt" type="datetime-local"></div>
+<div class="field"><label>Nota</label><input id="reminderNote" placeholder="Ej. Revisar humedad"></div>
+</div>
+<div class="actions"><button class="primary" id="setReminder">Programar recordatorio</button><button class="secondary" id="requestNotify">Activar notificaciones</button></div>
+<div id="reminders"></div>
+<p class="hint">Los avisos del navegador dependen de los permisos y del soporte del dispositivo. Para avisos fiables en segundo plano, la futura compilación Android necesitará integrar notificaciones nativas.</p>
+</div>
+</section>
+
+<section id="historial" class="page hidden">
+<div class="card">
+<h2>Historial de ciclos y cosechas</h2>
+<div class="actions"><button class="primary" id="logHarvest">Registrar cosecha Zanama</button><button class="secondary" id="newCycle">Comenzar nuevo ciclo</button></div>
+<div id="historyList"></div>
+<p class="hint">Comenzar un nuevo ciclo conserva inventario, dinero, reservas, precios e historial. Solo inicia un nuevo registro de trabajo.</p>
+</div>
+</section>
+
+<section id="ajustes" class="page hidden">
+<div class="card">
+<h2>Configuración de mecánicas</h2>
+<h3>Receta de Baya Zanama</h3>
+<div id="recipeSettings"></div>
+<div class="actions"><button class="primary" id="saveRules">Guardar configuración</button></div>
+<hr><h3>Respaldo de datos</h3>
+<div class="actions"><button class="secondary" id="exportData">Exportar respaldo JSON</button><button class="secondary" id="importData">Importar respaldo JSON</button><button class="danger" id="clearData">Borrar datos locales</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<p class="hint">Los datos se guardan en este dispositivo. Exporta respaldos periódicamente para no perderlos al cambiar de navegador o teléfono.</p>
+</div>
+</section>
+</main>
+<footer>PokéFarm V1.0 · Aplicación independiente y no oficial. PokéMMO y sus marcas pertenecen a sus respectivos propietarios.</footer>
+<script src="app.js"></script>
+</body></html>
